@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ampliphy"
+version = "1.0.0"
+description = "Extract marker-gene amplicons (e.g. 16S V4) from genome assemblies and raw reads and build a neighbor-joining tree"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Rishika Sahoo" }]
+dependencies = ["numpy", "biotite>=0.38"]
+keywords = ["bioinformatics", "16S", "phylogenetics", "in-silico-PCR", "sequence-alignment"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+ampliphy = "ampliphy.cli:main"
+
+[tool.setuptools]
+packages = ["ampliphy"]

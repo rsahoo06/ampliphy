@@ -1,0 +1,12 @@
+name: ampliphy
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python>=3.10
+  - blast
+  - seqtk
+  - minimap2
+  - numpy
+  - biotite
+  - pytest
