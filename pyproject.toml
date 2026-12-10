@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Rishika Sahoo" }]
-dependencies = ["numpy", "biotite>=0.38"]
+dependencies = ["numpy"]
 keywords = ["bioinformatics", "16S", "phylogenetics", "in-silico-PCR", "sequence-alignment"]
 
 [project.optional-dependencies]

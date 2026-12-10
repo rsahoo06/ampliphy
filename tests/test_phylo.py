@@ -28,3 +28,26 @@ def test_nj_tree_newick():
     assert newick.endswith(";")
     for n in names:
         assert n in newick
+
+
+def test_nj_recovers_additive_tree_branch_lengths():
+    # classic additive example: leaf branch lengths a=2, b=3, c=4, d=2, e=1
+    names = ["a", "b", "c", "d", "e"]
+    matrix = [
+        [0, 5, 9, 9, 8],
+        [5, 0, 10, 10, 9],
+        [9, 10, 0, 8, 7],
+        [9, 10, 8, 0, 3],
+        [8, 9, 7, 3, 0],
+    ]
+    newick = nj_tree(names, matrix)
+    for leaf in ["a:2.00", "b:3.00", "c:4.00", "d:2.00", "e:1.00"]:
+        assert leaf in newick
+    assert "(a:2.00,b:3.00):3.00" in newick  # a and b form a clade 3 from c
+
+
+def test_nj_needs_three_sequences():
+    import pytest
+
+    with pytest.raises(ValueError):
+        nj_tree(["a", "b"], [[0, 1], [1, 0]])

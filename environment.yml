@@ -8,5 +8,4 @@ dependencies:
   - seqtk
   - minimap2
   - numpy
-  - biotite
   - pytest

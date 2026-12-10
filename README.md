@@ -27,7 +27,7 @@ paired reads ─► map to references ─► consensus ─► in silico PCR┘
 - **Needleman–Wunsch global alignment** implemented from scratch, used both to
   orient sequences (forward vs. reverse complement) and to count pairwise
   differences.
-- **Neighbor-joining tree** output in Newick format (via `biotite`).
+- **Neighbor-joining** (Saitou & Nei) implemented in NumPy, with Newick output.
 - **Tested**: unit tests for every module plus an end-to-end test on
   simulated data, run in CI on every push.
 
@@ -77,7 +77,7 @@ ampliphy -p primers.fna -a Taxon_*.fna -r Sample_*_?.fastq -s refs.fna > tree.nw
 ```
 
 ```
-(((Ref_E:0.00,Sample_1:4.00):8.94,Taxon_D:4.06):1.06,Taxon_C:6.44,((Ref_F:0.00,Sample_2:4.00):23.94,(Taxon_B:6.20,Taxon_A:4.80):11.56):13.06):0.00;
+(Taxon_D:4.06,(Sample_1:4.00,Ref_E:0.00):8.94,(Taxon_C:6.44,((Sample_2:4.00,Ref_F:0.00):23.94,(Taxon_A:4.80,Taxon_B:6.20):11.56):13.06):1.06);
 ```
 
 The known structure is recovered: each read sample is placed next to the
